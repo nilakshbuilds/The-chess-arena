@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>THE Chess Arena</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="arena-screen">
+
+    <!-- Background effects -->
+    <div class="arena-glow glow-left"></div>
+    <div class="arena-glow glow-right"></div>
+
+    <div class="spotlight spotlight-left"></div>
+    <div class="spotlight spotlight-right"></div>
+
+
+    <!-- Header -->
+    <header class="top-bar">
+
+      <a class="brand" href="#" aria-label="THE Chess Arena home">
+
+        <span class="brand-mark">W</span>
+
+        <span class="brand-name">
+          THE <strong>CHESS ARENA</strong>
+        </span>
+
+      </a>
+
+      <div class="status">
+        <span class="status-dot"></span>
+        OFFLINE MODE
+      </div>
+
+    </header>
+
+
+    <!-- Homepage -->
+    <section class="hero">
+
+      <p class="eyebrow">THE ARENA IS YOURS</p>
+
+      <h1>
+        THE <span>CHESS</span><br>
+        <em>ARENA</em>
+      </h1>
+
+      <p class="tagline">
+        STEP INTO THE RING. OUTSMART YOUR OPPONENT.
+      </p>
+
+      <div class="menu">
+
+        <button class="menu-button primary" id="play-button" type="button">
+          <span>PLAY</span>
+          <span class="button-arrow">↗</span>
+        </button>
+
+        <button class="menu-button" type="button">
+          TUTORIAL
+        </button>
+
+        <button class="menu-button" type="button">
+          MATCH HISTORY
+        </button>
+
+        <button class="menu-button" type="button">
+          SETTINGS
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- Match Setup Screen -->
+    <!-- Match Setup Screen -->
+<section class="game-screen" id="game-screen">
+
+  <!-- Left Side: Match Settings -->
+  <div class="setup-panel">
+
+    <p class="eyebrow">MATCH CONFIGURATION</p>
+
+    <h2>PREPARE FOR <span>BATTLE</span></h2>
+
+    
+    <!-- Game Mode -->
+    <div class="setup-section">
+
+      <h3>GAME MODE</h3>
+
+      <div class="mode-card">
+        <span>♟</span>
+        <div>
+          <h4>PLAYER VS COMPUTER</h4>
+         
+        </div>
+        <span class="selected-mark">✓</span>
+      </div>
+
+    </div>
+
+    <!-- Choose Side -->
+    <div class="setup-section">
+
+      <h3>CHOOSE YOUR SIDE</h3>
+
+      <div class="selection-row">
+
+        <button class="choice-card" id="white-choice" type="button">
+          <span class="piece-icon">♔</span>
+          <span>White</span>
+        </button>
+
+        <button class="choice-card" id="black-choice" type="button">
+          <span class="piece-icon">♚</span>
+          <span>Black</span>
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Difficulty -->
+    <div class="setup-section">
+
+      <h3>DIFFICULTY</h3>
+
+      <div class="difficulty-options">
+
+        <button class="difficulty-card" type="button" >
+          Easy
+        </button>
+
+        <button class="difficulty-card" type="button">
+          Medium
+        </button>
+
+        <button class="difficulty-card" type="button">
+          Hard
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Start Match -->
+    <button class="start-match-button" id="start-match" type="button">
+      NEXT →
+    </button>
+
+    <button class="back-button" id="back-button" type="button">
+      ← BACK TO MENU
+    </button>
+
+  </div>
+
+
+  <!-- Right Side: Chess Preview -->
+  
+
+</section>
+<section class="superstar-screen" id="superstar-screen">
+<h2>SELECT YOUR SUPERSTARS</h2>
+<p>CHOOSE YOUR WARRIORS. OWN THE ARENA.</p>
+<p class="selection-info">SELECT 3 SUPERSTARS FROM THE 7 AVAILABLE</p>
+<div class="superstar-container">
+<div class="superstar-card">
+  <img src="undertaker.png" alt="The Undertaker">
+    <h3>THE UNDERTAKER</h3>
+    
+    <button class="select-superstar">SELECT</button>
+</div>
+<div class="superstar-card">
+  <img src="brock.png" alt="BROCK LESNAR">
+    <h3>BROCK LESNAR</h3>
+    
+    <button class="select-superstar">SELECT</button>
+</div>
+<div class="superstar-card">
+  <img src="john.png" alt="JOHN CENA">
+    <h3>JOHN CENA</h3>
+    
+    <button class="select-superstar">SELECT</button>
+</div>
+<div class="superstar-card">
+  <img src="triple.png" alt="TRIPLE H">
+    <h3>TRIPLE H</h3>
+    
+    <button class="select-superstar">SELECT</button>
+</div>
+<div class="superstar-card">
+  <img src="rock.png" alt="THE ROCK">
+    <h3>THE ROCK</h3>
+   
+    <button class="select-superstar">SELECT</button>
+</div>
+<div class="superstar-card">
+  <img src="roman.png" alt="ROMAN REIGNS">
+    <h3>ROMAN REIGNS</h3>
+    
+    <button class="select-superstar">SELECT</button>
+</div>
+<div class="superstar-card">
+  <img src="orton.png" alt="RANDY ORTON">
+    <h3>RANDY ORTON</h3>
+    
+    <button class="select-superstar">SELECT</button>
+</div>
+</div>
+<p class="selection-counter">
+SELECTED:<span id="selected-count">0</span>/3</p>
+<p id="selection-message"></p>
+<button id="confirm-superstars">CONTINUE</button>
+<button id="back-to-config">BACK</button>
+</section>
+
+
+    <!-- Arena background -->
+    <section class="arena-stage" aria-label="Decorative arena illustration">
+
+      <div class="crowd crowd-back"></div>
+
+      <div class="screen screen-left">WWE</div>
+      <div class="screen screen-right">WWE</div>
+
+      <div class="ring">
+
+        <div class="ring-roof"></div>
+        <div class="ring-floor"></div>
+
+        <div class="ring-apron">
+          THE<span>CHESS ARENA</span>
+        </div>
+
+        <div class="rope rope-one"></div>
+        <div class="rope rope-two"></div>
+        <div class="rope rope-three"></div>
+
+        <div class="post post-one"></div>
+        <div class="post post-two"></div>
+        <div class="post post-three"></div>
+        <div class="post post-four"></div>
+
+      </div>
+
+      <div class="crowd crowd-front"></div>
+
+      <div class="stage-floor"></div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bottom-bar">
+
+      <span>ONE BOARD. THREE RULES. NO GUARANTEES.</span>
+
+      <span>
+        VERSION 1.0 <b>•</b> DESKTOP EDITION
+      </span>
+
+    </footer>
+
+  </main>
+
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1008 @@
+
+:root {
+  --red: #e32636;
+  --red-dark: #8e101c;
+  --gold: #e7bd72;
+  --white: #f4f1ed;
+  --muted: #aaa6a4;
+  --bg: #09090d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #09090d;
+  color: var(--white);
+  font-family: Inter, Arial, sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+/* =========================
+   MAIN ARENA SCREEN
+========================= */
+
+.arena-screen {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 74%, rgba(100, 22, 28, .38), transparent 42%),
+    linear-gradient(180deg, #111118 0%, #09090e 50%, #050507 100%);
+}
+
+.arena-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .16;
+  background-image: repeating-linear-gradient(0deg, transparent 0 3px, #fff 4px);
+  mask-image: linear-gradient(to bottom, transparent, black 45%, transparent);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.top-bar,
+.bottom-bar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 5.5vw;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--red);
+  font: 900 27px 'Barlow Condensed', sans-serif;
+  transform: skew(-8deg);
+  box-shadow: 0 0 22px #e3263655;
+}
+
+.brand-name {
+  font: 700 15px 'Barlow Condensed', sans-serif;
+  letter-spacing: 2px;
+}
+
+.brand-name strong {
+  color: var(--gold);
+}
+
+.status {
+  color: #c8c3c0;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #63cf8b;
+  box-shadow: 0 0 10px #63cf8b;
+}
+
+/* =========================
+   HOMEPAGE HERO
+========================= */
+
+.hero {
+  position: relative;
+  z-index: 4;
+  width: min(510px, 88vw);
+  margin: 5.5vh auto 0;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+h1 {
+  margin: 13px 0 0;
+  font: 900 clamp(64px, 8.4vw, 118px)/.77 'Barlow Condensed', Impact, sans-serif;
+  letter-spacing: -2px;
+  text-shadow: 0 7px 30px #000;
+}
+
+h1 span {
+  color: var(--red);
+}
+
+h1 em {
+  color: transparent;
+  font-style: normal;
+  -webkit-text-stroke: 1.5px var(--white);
+  letter-spacing: 5px;
+}
+
+.tagline {
+  margin: 24px 0 27px;
+  color: #c0b9b7;
+  font-size: 10px;
+  letter-spacing: .5px;
+}
+
+/* =========================
+   HOMEPAGE MENU BUTTONS
+========================= */
+
+.menu {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  width: 245px;
+}
+
+.menu-button {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #f9e9e4;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.menu-button:hover {
+  border-color: #897a7a2b;
+  background: #e9a6a60b;
+  color: rgb(244, 229, 229);
+  transform: translateX(5px);
+}
+
+.menu-button.primary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  border: 1px solid #f1e4e5;
+  background: linear-gradient(105deg, #c7192b, #8f101d);
+  color: rgb(13, 1, 1);
+  box-shadow: 0 8px 30px #b4142b44;
+  font-size: 11px;
+}
+
+.menu-button.primary:hover {
+  background: linear-gradient(105deg, #ed293b, #a91625);
+  box-shadow: 0 8px 38px #e3263677;
+}
+
+.button-arrow {
+  font-size: 20px;
+}
+
+/* =========================
+   ARENA BACKGROUND
+========================= */
+
+.arena-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image:
+    linear-gradient(
+      rgba(5, 5, 10, 0.8),
+      rgba(5, 5, 10, 0.8)
+    ),
+    url("arena.png");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% 100%;
+  opacity: 0.85;
+  -webkit-mask-image: radial-gradient(ellipse, black 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse, black 45%, transparent 100%);
+}
+
+.arena-stage > * {
+  display: none;
+}
+
+/* =========================
+   ARENA LIGHTING EFFECTS
+========================= */
+
+.arena-glow {
+  position: absolute;
+  z-index: 0;
+  top: 12%;
+  width: 100%;
+  height: 100%;
+  filter: blur(65px);
+  opacity: 0.50;
+  pointer-events: none;
+}
+
+.glow-left {
+  left: 14%;
+  background: #d51e30;
+}
+
+.glow-right {
+  right: 12%;
+  background: #315c9b;
+}
+
+.spotlight {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  width: 28%;
+  height: 75%;
+  opacity: .65;
+  filter: blur(5px);
+  transform-origin: top;
+  pointer-events: none;
+}
+
+.spotlight-left {
+  left: 5%;
+  background: linear-gradient(180deg, #fff6dc, transparent);
+  clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%);
+  animation: revolve-left 2s ease-in-out infinite alternate;
+}
+
+.spotlight-right {
+  right: 5%;
+  background: linear-gradient(180deg, #a9c7ff, transparent);
+  clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%);
+  animation: revolve-right 2s ease-in-out infinite alternate;
+}
+
+@keyframes revolve-left {
+  from {
+    transform: rotate(-60deg);
+  }
+  to {
+    transform: rotate(30deg);
+  }
+}
+
+@keyframes revolve-right {
+  from {
+    transform: rotate(30deg);
+  }
+  to {
+    transform: rotate(-30deg);
+  }
+}
+
+/* =========================
+   ARENA DECORATIONS
+========================= */
+
+.crowd {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background:
+    radial-gradient(circle, #b8aeb0 1px, transparent 2px) 0 0 / 13px 13px,
+    radial-gradient(circle, #7b252d 2px, transparent 3px) 6px 5px / 19px 17px,
+    linear-gradient(#15151c, #09090d);
+  opacity: .72;
+}
+
+.crowd-back {
+  top: 8%;
+  height: 31%;
+  transform: rotateX(-12deg);
+}
+
+.crowd-front {
+  bottom: 10%;
+  height: 22%;
+  opacity: .55;
+}
+
+.post {
+  position: absolute;
+  z-index: 2;
+  width: 9px;
+  height: 78px;
+  background: linear-gradient(90deg, #555, #eee, #555);
+  transform: translateZ(25px);
+}
+
+.post-one {
+  top: -9%;
+  left: -2%;
+}
+
+.post-two {
+  top: -9%;
+  right: -2%;
+}
+
+.post-three {
+  bottom: -9%;
+  left: -2%;
+}
+
+.post-four {
+  bottom: -9%;
+  right: -2%;
+}
+
+.screen {
+  position: absolute;
+  top: 22%;
+  width: 13%;
+  height: 17%;
+  display: grid;
+  place-items: center;
+  border: 4px solid #35323a;
+  background: linear-gradient(135deg, #b6192a, #260a10);
+  color: white;
+  font: 900 clamp(20px, 3vw, 42px) 'Barlow Condensed', sans-serif;
+  letter-spacing: 3px;
+  box-shadow: 0 0 35px #e3263655;
+  transform: skewY(-7deg);
+}
+
+.screen-left {
+  left: 4%;
+}
+
+.screen-right {
+  right: 4%;
+}
+
+.stage-floor {
+  position: absolute;
+  bottom: 0;
+  left: -10%;
+  width: 120%;
+  height: 13%;
+  background: linear-gradient(180deg, #19171b, #050507);
+  border-top: 1px solid #5d3036;
+  transform: perspective(200px) rotateX(8deg);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.bottom-bar {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  color: #777276;
+  font-size: 8px;
+  letter-spacing: 1.6px;
+}
+
+.bottom-bar b {
+  color: var(--red);
+  padding: 0 7px;
+}
+
+/* =========================
+   MATCH SETUP SCREEN
+========================= */
+
+.game-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 40px 25px;
+  text-align: center;
+  background: #101010;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+/* Hide homepage when PLAY is clicked */
+
+.arena-screen.is-playing .hero,
+.arena-screen.is-playing .arena-stage,
+.arena-screen.is-playing .bottom-bar {
+  display: none;
+}
+
+/* Show match setup screen */
+
+.arena-screen.is-playing .game-screen {
+  display: block;
+}
+
+.game-heading {
+  margin-bottom: 24px;
+}
+
+.game-heading h2 {
+  margin: 10px 0;
+  font-size: clamp(30px, 5vw, 48px);
+  color: var(--white);
+  letter-spacing: 3px;
+}
+
+.game-heading h2 span {
+  color: var(--gold);
+}
+
+.game-heading p:last-child {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.game-controls {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+.game-controls button {
+  width: auto;
+  text-align: center;
+  border-color: var(--gold);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 760px) {
+  .top-bar,
+  .bottom-bar {
+    padding: 10px 6vw;
+  }
+
+  .hero {
+    margin: 6vh auto 0;
+    text-align: center;
+    z-index: 6;
+  }
+
+  .menu {
+    margin: 0 auto;
+    align-items: stretch;
+  }
+
+  .arena-stage {
+    opacity: 1;
+  }
+
+  .status {
+    font-size: 8px;
+  }
+
+  .bottom-bar {
+    font-size: 7px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .game-screen {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+}
+/* =================================
+   MATCH SETUP SCREEN
+================================= */
+
+.game-screen {
+  display: none;
+  position: fixed;
+
+  /* Cover the entire browser window */
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+
+  z-index: 100;
+  box-sizing: border-box;
+
+  background: #111111;
+
+  padding: 60px 70px;
+
+ grid-template-columns: 320px minmax(0, 1fr);
+  align-items:center;
+  gap: 1px;
+
+  overflow-y: auto;
+border: 1px solid #333;
+border-radius: 0 20px 20px 0;
+justify-items:left;
+ padding: 60px 70px;
+
+  display: none;
+  grid-template-columns: 220px minmax(0, 1fr);
+
+  align-items: start;
+  gap: 25px;
+background:
+  linear-gradient(
+    90deg,
+    #151515 0%,
+    rgba(21, 21, 21, 0.95) 20%,
+    rgba(21, 21, 21, 0.35) 55%,
+    rgba(21, 21, 21, 0.05) 100%
+  ),
+  url("aren.png");
+
+background-size: cover;
+background-position: right;
+background-repeat: no-repeat;
+}
+
+
+  
+
+/* Show setup screen after PLAY */
+.arena-screen.is-playing .game-screen {
+ display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* keeps the top text from getting pushed above the scroll area */
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  padding: 24px 16px 40px;
+  overflow-y: auto;
+}
+
+/* Hide homepage elements */
+.arena-screen.is-playing .hero,
+.arena-screen.is-playing .arena-stage,
+.arena-screen.is-playing .bottom-bar {
+  display: none;
+}
+
+/* LEFT PANEL */
+
+
+ .setup-panel {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;              /* starts cleanly at the top, centered left-to-right */
+  text-align: center;
+}
+
+
+.setup-panel h2 {
+  white-space: nowrap;
+  font-size: 36px
+  margin: 12px 0;
+  letter-spacing: 3px;
+  margin-bottom: 50px;
+}
+
+.setup-panel h2 span {
+  color: var(--gold);
+}
+
+.setup-description {
+  color: #d7cece;
+  margin-bottom: 35px;
+}
+
+/* SETTINGS SECTIONS */
+
+.setup-section {
+  margin-bottom: 8px;
+}
+
+.setup-section h3 {
+  color:var(--gold);
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-bottom: px;
+}
+
+/* GAME MODE CARD */
+
+.mode-card {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: auto;
+   box-sizing: border-box;
+
+  padding: 10px 0px;
+  background: #696767c4;
+  border: 1px solid #a7a6a5;
+  border-radius: 12px;
+  margin-bottom: 50px;
+}
+
+.mode-card > span:first-child {
+  font-size: 30px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.mode-card h4 {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.mode-card p {
+  font-size: 12px;
+  color: #999;
+  margin-top: 5px;
+}
+
+.selected-mark {
+  margin-left: auto;
+  color: var(--gold);
+  font-size: 20px;
+}
+
+/* SIDE SELECTION */
+
+.selection-row {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+
+.choice-card {
+  flex: 1;
+ width: 120px;
+    height:70px;
+    padding: 60px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  background: #484848;
+  color: rgb(245, 244, 244);
+  border: 1px solid #393939;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.choice-card:hover {
+  border-color: green;
+  transform: translateY(-3px);
+}
+
+.piece-icon {
+  font-size: 30px;
+}
+
+.choice-card span:last-child {
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* DIFFICULTY */
+
+.difficulty-options {
+  display: flex;
+  gap: 8px;
+}
+
+.difficulty-card {
+  flex: 1;
+  padding: 15px 5px;
+
+  background: #4b4b4b;
+  color: white;
+  border: 1px solid #393939;
+  border-radius: 6px;
+
+  cursor: pointer;
+  transition: 0.2s;
+
+}
+
+.difficulty-card:hover {
+  border-color: green;
+}
+
+/* START MATCH */
+
+.start-match-button {
+  width:50%;
+  padding: 15px;
+
+  background: rgb(237, 233, 233);
+  color: #141313;
+
+  border: none;
+  border-radius: 5px;
+
+  font-weight: bold;
+  letter-spacing: 2px;
+
+  cursor: pointer;
+  margin-top: 60px;
+}
+
+.start-match-button:hover {
+ background-color:var(--gold);
+}
+
+/* BACK BUTTON */
+
+.back-button {
+  display: block;
+  margin-top: 15px;
+
+  background: transparent;
+  color: #f7f7f4;
+  border: none;
+
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.back-button:hover {
+  color:var(--gold);
+}
+
+/* RIGHT PANEL */
+
+.chess-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-label,
+.preview-caption {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.preview-board {
+  width: min(100%, 480px);
+  aspect-ratio: 1;
+
+  margin: 25px 0;
+
+  border: 8px solid #8e6c2d;
+  border-radius: 5px;
+
+  background:
+    conic-gradient(
+      #d4b477 25%,
+      #30271a 0 50%,
+      #d4b477 0 75%,
+      #30271a 0
+    );
+
+  background-size: 25% 25%;
+
+  box-shadow: 0 0 50px #b18a3533;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+
+  .game-screen {
+    grid-template-columns: 1fr;
+    padding: 100px 6% 40px;
+    gap: 40px;
+  }
+
+  .setup-panel {
+    max-width: none;
+  }
+
+  .preview-board {
+    max-width: 400px;
+  }
+
+}
+
+.superstar-screen{
+  display:none;
+ position:fixed;
+  inset :0;
+  z-index: 100;
+  min-height:100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 40px 5vw 60px;
+  background: #100F1C;
+}
+.superstar-card.selected{
+  border: 2px solid gold;
+  box-shadow: 0 0 15px gold;
+  transform:scale(1.03);
+  transition:0.3s ease;
+  transform: translateY(-5px);
+}
+
+#selection-message {
+    color: #ff6b81;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 12px;
+    min-height: 20px;
+}
+.superstar-screen h2{
+  text-align: center;
+  font-size: 25px;
+  color:#D8D4E8;
+  font-weight: 900;
+letter-spacing: 3px;
+text-transform: uppercase;
+text-shadow: 0 0 12px rgba(113, 60, 255, 0.65);
+margin-bottom: 15px;
+}
+.superstar-screen> p:first-of-type{
+   text-align: center;
+    color: #69E6E8;
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+.superstar-screen .selection-info {
+    text-align: center;
+    color: #D8D4E8;
+    font-size: 12px;
+    letter-spacing: 2px;
+    opacity:0.7;
+    margin-bottom: 40px;
+}
+.superstar-container {
+    display:grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 0 20px;
+}
+.superstar-card{
+background: #191729;
+border: 1px solid  rgba(216, 212, 232, 0.30);
+border-radius: 18px;
+padding: 15px;
+box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+transition: all 0.3s ease;}
+.superstar-card:hover {
+    transform: translateY(-8px);
+box-shadow: 0 12px 35px rgba(113, 60, 255, 0.25);
+display: flex;
+flex-direction: column;
+gap: 12px;
+align-items: stretch;
+position: relative;
+overflow: hidden;}
+
+.superstar-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.superstar-card h3 {
+    color: #D8D4E8;
+    text-align: center;
+    font-size: 18px;
+    margin-top: 15px;
+    letter-spacing: 1px;
+}
+.superstar-card .select-superstar {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    color: #69E6E8;
+    border: 1px solid #69E6E8;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+.superstar-card .select-superstar:hover {
+    background: #713CFF;
+    color: #FFFFFF;
+    border-color: #713CFF;
+    box-shadow: 0 0 15px rgba(113, 60, 255, 0.5);
+}
+
+.selection-counter {
+    text-align: center;
+    color: #D8D4E8;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-top: 35px;
+}
+#selected-count {
+    color: #69E6E8;
+    font-size: 22px;
+    font-family: cursive;
+    font-weight: 900;
+    margin: 0 5px;
+}
+#confirm-superstars {
+    display: block;
+    margin: 30px auto 10px;
+    padding: 14px 35px;
+    background: #713CFF;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#confirm-superstars:hover {
+    background: #69E6E8;
+    color: #100F1C;
+    box-shadow: 0 0 20px rgba(105, 230, 232, 0.4);
+    transform: translateY(-3px);
+}
+#back-to-config {
+    display: block;
+    margin: 10px auto;
+    padding: 12px 30px;
+    background: transparent;
+    color: #D8D4E8;
+    border: 1px solid #D8D4E8;
+    border-radius: 8px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#back-to-config:hover {
+    background: #D8D4E8;
+    color: #100F1C;
+    box-shadow: 0 0 15px rgba(216, 212, 232, 0.3);
+}
+
+
+
+
+
+
+
