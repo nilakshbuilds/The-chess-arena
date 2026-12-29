@@ -177,45 +177,145 @@
 <div class="superstar-container">
 <div class="superstar-card">
   <img src="undertaker.png" alt="The Undertaker">
-    <h3>THE UNDERTAKER</h3>
-    
-    <button class="select-superstar">SELECT</button>
+
+  <h3>THE UNDERTAKER</h3>
+
+  <div class="superstar-info">
+    <p class="finisher">
+      <strong>SIGNATURE FINISHER</strong>
+      Tombstone Piledriver
+    </p>
+
+    <div class="ability-info">
+      <h4>SPECIAL ABILITY</h4>
+      <h3>VANISHING MOVE</h3>
+      <p>
+Make one friendly piece invisible to the computer for its next turn.
+      </p>
+    </div>
+  </div>
+
+  <button class="select-superstar">SELECT</button>
+  </div>
+<div class="superstar-card">
+  <img src="brock.png" alt="Brock Lesnar">
+
+  <h3>BROCK LESNAR</h3>
+
+  <div class="superstar-info">
+    <p class="finisher">
+      <strong>SIGNATURE FINISHER</strong>
+      F-5
+    </p>
+
+    <div class="ability-info">
+<h4>SPECIAL ABILITY</h4>
+<h3>DOUBLE TURN</h3>
+<p>Make two consecutive chess moves during one turn.</p>
+    </div>
+  </div>
+
+  <button class="select-superstar">SELECT</button>
 </div>
 <div class="superstar-card">
-  <img src="brock.png" alt="BROCK LESNAR">
-    <h3>BROCK LESNAR</h3>
-    
-    <button class="select-superstar">SELECT</button>
+  <img src="john.png" alt="John Cena">
+
+  <h3>JOHN CENA</h3>
+
+  <div class="superstar-info">
+    <p class="finisher">
+      <strong>SIGNATURE FINISHER</strong>
+      Attitude Adjustment (AA)
+    </p>
+
+    <div class="ability-info">
+      <h4>SPECIAL ABILITY</h4>
+<h3>NEVER GIVE UP</h3>
+<p>Protect one friendly piece from capture for one opponent turn.</p>
+    </div>
+  </div>
+
+  <button class="select-superstar">SELECT</button>
 </div>
 <div class="superstar-card">
-  <img src="john.png" alt="JOHN CENA">
-    <h3>JOHN CENA</h3>
-    
-    <button class="select-superstar">SELECT</button>
+  <img src="triple.png" alt="Triple H">
+
+  <h3>TRIPLE H</h3>
+
+  <div class="superstar-info">
+    <p class="finisher">
+      <strong>SIGNATURE FINISHER</strong>
+      Pedigree
+    </p>
+
+    <div class="ability-info">
+     <h4>SPECIAL ABILITY</h4>
+<h3>SHADOW SWAP</h3>
+<p>Exchange the positions of two friendly pieces.</p>
+    </div>
+  </div>
+
+  <button class="select-superstar">SELECT</button>
 </div>
 <div class="superstar-card">
-  <img src="triple.png" alt="TRIPLE H">
-    <h3>TRIPLE H</h3>
-    
-    <button class="select-superstar">SELECT</button>
+  <img src="rock.png" alt="The Rock">
+
+  <h3>THE ROCK</h3>
+
+  <div class="superstar-info">
+    <p class="finisher">
+      <strong>SIGNATURE FINISHER</strong>
+      Rock Bottom
+    </p>
+
+    <div class="ability-info">
+      <h4>SPECIAL ABILITY</h4>
+<h3>CANCEL MOVE</h3>
+<p>Cancel the computer's next move.</p>
+    </div>
+  </div>
+
+  <button class="select-superstar">SELECT</button>
 </div>
 <div class="superstar-card">
-  <img src="rock.png" alt="THE ROCK">
-    <h3>THE ROCK</h3>
-   
-    <button class="select-superstar">SELECT</button>
+  <img src="roman.png" alt="Roman Reigns">
+
+  <h3>ROMAN REIGNS</h3>
+
+  <div class="superstar-info">
+    <p class="finisher">
+      <strong>SIGNATURE FINISHER</strong>
+      Spear
+    </p>
+
+    <div class="ability-info">
+     <h4>SPECIAL ABILITY</h4>
+<h3>REVERSE FATE</h3>
+<p>Undo the computer's previous move.</p>
+    </div>
+  </div>
+
+  <button class="select-superstar">SELECT</button>
 </div>
 <div class="superstar-card">
-  <img src="roman.png" alt="ROMAN REIGNS">
-    <h3>ROMAN REIGNS</h3>
-    
-    <button class="select-superstar">SELECT</button>
-</div>
-<div class="superstar-card">
-  <img src="orton.png" alt="RANDY ORTON">
-    <h3>RANDY ORTON</h3>
-    
-    <button class="select-superstar">SELECT</button>
+  <img src="orton.png" alt="Randy Orton">
+
+  <h3>RANDY ORTON</h3>
+
+  <div class="superstar-info">
+    <p class="finisher">
+      <strong>SIGNATURE FINISHER</strong>
+      RKO
+    </p>
+
+    <div class="ability-info">
+     <h4>SPECIAL ABILITY</h4>
+<h3>SUDDEN STRIKE</h3>
+<p>Make one selected move unpredictable to the computer on its next turn.</p>
+    </div>
+  </div>
+
+  <button class="select-superstar">SELECT</button>
 </div>
 </div>
 <p class="selection-counter">
@@ -223,6 +323,29 @@ SELECTED:<span id="selected-count">0</span>/3</p>
 <p id="selection-message"></p>
 <button id="confirm-superstars">CONTINUE</button>
 <button id="back-to-config">BACK</button>
+</section>
+<!-- Actual Chess Game -->
+<section class="chess-game" id="chess-game">
+  <h2>THE CHESS ARENA</h2>
+  <div class="game-players">
+
+    <div class="player-panel">
+        <h3>PLAYER</h3>
+        <p>You</p>
+    </div>
+
+</div>
+<div class="player-panel">
+    <h3>COMPUTER</h3>
+    <p>CPU</p>
+</div>
+<div class="board-container">
+  <div id="game-status">White's turn</div>
+    <div class="chessboard" id="chessboard">
+
+    </div>
+</div>
+
 </section>
 
 
@@ -275,7 +398,9 @@ SELECTED:<span id="selected-count">0</span>/3</p>
   </main>
 
 
+
   <!-- JavaScript -->
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
   <script src="script.js"></script>
 
 </body>
